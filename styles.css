@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+#search {
+    width: 300px;
+    max-width: 90%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#error-message {
+    text-align: center;
+    color: red;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#app {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(220px, 1fr));
+
+    gap: 20px;
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, .1);
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity .5s ease,
+        transform .5s ease;
+}
+
+.card.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.card:hover {
+
+    transform:
+        translateY(-5px) scale(1.03);
+}
+
+.card img {
+
+    width: 120px;
+    height: 120px;
+}
+
+.card h3 {
+
+    margin-top: 10px;
+    text-transform: capitalize;
+}
+
+.card p {
+
+    margin-top: 5px;
+}
+
+.type {
+
+    margin-top: 10px;
+
+    color: #666;
+
+    font-size: 14px;
+}
+
+.modal {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, .75);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .3s ease,
+        visibility .3s ease;
+}
+
+.modal.active {
+
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    width: 350px;
+
+    text-align: center;
+
+    transform: scale(.8);
+
+    opacity: 0;
+
+    transition:
+        transform .3s ease,
+        opacity .3s ease;
+}
+
+.modal.active .modal-content {
+
+    transform: scale(1);
+
+    opacity: 1;
+}
+
+.modal-content h2 {
+
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.modal-content img {
+
+    width: 150px;
+}
+
+.close-btn {
+
+    margin-top: 20px;
+
+    padding: 10px 20px;
+
+    border: none;
+
+    background: #333;
+
+    color: white;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.close-btn:hover {
+
+    background: #000;
+}
